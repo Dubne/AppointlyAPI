@@ -4,6 +4,7 @@ from sqlalchemy import Uuid, DateTime, func, String, Boolean, Enum
 import uuid, enum
 from datetime import datetime
 from app.models.specialist import Specialist
+from app.models.business import Business
 
 class Role(str, enum.Enum):
     CUSTOMER = "CUSTOMER"
@@ -38,7 +39,10 @@ class User(Base):
     specialist_profile : Mapped[Specialist | None] = relationship(
         back_populates="user"
     )
-    bookings : Mapped[list["Booking"]] = relationship(
+    bookings : Mapped[list[]] = relationship(
         back_populates="customer",
         foreign_keys="Booking.customer_id"
     )
+    businesses: Mapped[list[Business]] = relationship(
+        back_populates="owner"
+    )   
