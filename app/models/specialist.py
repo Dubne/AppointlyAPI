@@ -3,6 +3,8 @@ from sqlalchemy.orm import mapped_column, Mapped, relationship
 from sqlalchemy import Uuid, Boolean, ForeignKey, Text, DateTime, func
 import uuid
 from app.models.user import User
+from app.models.business import Business
+from app.models.business_specialists import business_specialists
 from datetime import datetime
 
 class Specialist(Base):
@@ -30,4 +32,8 @@ class Specialist(Base):
     is_active : Mapped[bool] = mapped_column(Boolean,default=True, nullable=False)
     user: Mapped[User] = relationship(
         back_populates="specialist_profile"
+    )
+    businesses : Mapped[Business] =  relationship(
+        back_populates="specialists",
+        secondary=business_specialists
     )

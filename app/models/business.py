@@ -4,6 +4,8 @@ from sqlalchemy import Uuid, DateTime, func, String, Boolean, ForeignKey, Text
 import uuid
 from datetime import datetime
 from app.models.user import User
+from app.models.specialist import Specialist
+from app.models.business_specialists import business_specialists
 
 class Business(Base):
     __tablename__="businesses"
@@ -19,4 +21,8 @@ class Business(Base):
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
     owner : Mapped[User] = relationship(
         back_populates="businesses"
+    )
+    specialists : Mapped[Specialist] =  relationship(
+        back_populates="businesses",
+        secondary=business_specialists
     )
