@@ -5,6 +5,7 @@ import uuid, enum
 from datetime import datetime
 from app.models.specialist import Specialist
 from app.models.business import Business
+from app.models.service import Service
 
 class Role(str, enum.Enum):
     CUSTOMER = "CUSTOMER"
@@ -46,3 +47,6 @@ class User(Base):
     businesses: Mapped[list[Business]] = relationship(
         back_populates="owner"
     )   
+    created_services: Mapped[list[Service]] = relationship(
+        back_populates="creator"
+    )

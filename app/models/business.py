@@ -5,6 +5,7 @@ import uuid
 from datetime import datetime
 from app.models.user import User
 from app.models.specialist import Specialist
+from app.models.service import Service 
 from app.models.business_specialists import business_specialists
 
 class Business(Base):
@@ -22,7 +23,10 @@ class Business(Base):
     owner : Mapped[User] = relationship(
         back_populates="businesses"
     )
-    specialists : Mapped[Specialist] =  relationship(
+    specialists : Mapped[list[Specialist]] =  relationship(
         back_populates="businesses",
         secondary=business_specialists
+    )
+    services: Mapped[list[Service]] = relationship(
+        back_populates="business"
     )

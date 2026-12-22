@@ -4,7 +4,9 @@ from sqlalchemy import Uuid, Boolean, ForeignKey, Text, DateTime, func
 import uuid
 from app.models.user import User
 from app.models.business import Business
+from app.models.service import Service 
 from app.models.business_specialists import business_specialists
+from app.models.specialist_services import specialist_services
 from datetime import datetime
 
 class Specialist(Base):
@@ -33,7 +35,11 @@ class Specialist(Base):
     user: Mapped[User] = relationship(
         back_populates="specialist_profile"
     )
-    businesses : Mapped[Business] =  relationship(
+    businesses : Mapped[list[Business]] =  relationship(
         back_populates="specialists",
         secondary=business_specialists
+    )
+    services : Mapped[list[Service]] = relationship(
+        back_populates="specialists",
+        secondary=specialist_services
     )

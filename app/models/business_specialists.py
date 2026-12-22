@@ -2,7 +2,7 @@ from sqlalchemy import Table, Column, ForeignKey
 from app.database.base import Base
 
 business_specialists = Table(
-    "business_specialist",
+    "business_specialists",
     Base.metadata,
 
     Column(
@@ -12,7 +12,7 @@ business_specialists = Table(
     ),
 
     Column(
-        "specialist.id",
+        "specialist_id",
         ForeignKey("specialists.id"),
         primary_key=True
     )
