@@ -8,6 +8,7 @@ from app.models.user import User
 from app.models.specialist import Specialist
 from app.models.business import Business
 from app.models.specialist_services import specialist_services
+from app.models.booking import Booking
 class Service(Base):
     __tablename__="services"
     id : Mapped[uuid.UUID] = mapped_column(Uuid, default=uuid.uuid4, primary_key=True)
@@ -38,4 +39,7 @@ class Service(Base):
     )
     creator: Mapped[User] = relationship(
         back_populates="created_services"
+    )
+    bookings: Mapped[list[Booking]] = relationship(
+        back_populates="service"
     )

@@ -7,6 +7,7 @@ from app.models.business import Business
 from app.models.service import Service 
 from app.models.business_specialists import business_specialists
 from app.models.specialist_services import specialist_services
+from app.models.booking import Booking
 from datetime import datetime
 
 class Specialist(Base):
@@ -42,4 +43,7 @@ class Specialist(Base):
     services : Mapped[list[Service]] = relationship(
         back_populates="specialists",
         secondary=specialist_services
+    )
+    bookings: Mapped[list[Booking]] = relationship(
+        back_populates="specialist"
     )

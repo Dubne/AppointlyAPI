@@ -6,6 +6,7 @@ from datetime import datetime
 from app.models.specialist import Specialist
 from app.models.business import Business
 from app.models.service import Service
+from app.models.booking import Booking
 
 class Role(str, enum.Enum):
     CUSTOMER = "CUSTOMER"
@@ -40,9 +41,8 @@ class User(Base):
     specialist_profile : Mapped[Specialist | None] = relationship(
         back_populates="user"
     )
-    bookings : Mapped[list[]] = relationship(
-        back_populates="customer",
-        foreign_keys="Booking.customer_id"
+    bookings : Mapped[list[Booking]] = relationship(
+        back_populates="customer"
     )
     businesses: Mapped[list[Business]] = relationship(
         back_populates="owner"
