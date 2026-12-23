@@ -16,7 +16,7 @@ class SpecialistResponse(BaseModel):
     updated_at: datetime
 
 class SpecialistCreate(BaseModel):
-    bio: str | None
+    bio: str | None = None
 
 class SpecialistUpdate(BaseModel):
     bio: str | None = None

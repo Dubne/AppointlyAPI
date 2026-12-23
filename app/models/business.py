@@ -21,7 +21,7 @@ class Business(Base):
     created_at : Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
     owner : Mapped[User] = relationship(
-        back_populates="businesses"
+        back_populates="businesses" 
     )
     specialists : Mapped[list[Specialist]] =  relationship(
         back_populates="businesses",
