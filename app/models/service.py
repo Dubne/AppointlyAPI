@@ -35,7 +35,7 @@ class Service(Base):
     )
     creator_id: Mapped[uuid.UUID] = mapped_column(
         ForeignKey("users.id"),
-        nullable=False
+        nullable=False 
     )
     creator: Mapped[User] = relationship(
         back_populates="created_services"

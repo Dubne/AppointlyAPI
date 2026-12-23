@@ -3,7 +3,7 @@ from datetime import datetime
 
 from pydantic import BaseModel, EmailStr, ConfigDict
 
-from app.schemas.user import UserResponse
+from app.schemas.user import UserShortResponse
 
 class BusinessResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
@@ -16,7 +16,7 @@ class BusinessResponse(BaseModel):
     is_active : bool
     created_at : datetime
     updated_at : datetime
-    owner : UserResponse
+    owner : UserShortResponse
 
 class BusinessCreate(BaseModel):
     name : str

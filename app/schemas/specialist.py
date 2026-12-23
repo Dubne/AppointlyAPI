@@ -3,13 +3,13 @@ from datetime import datetime
 
 from pydantic import BaseModel, EmailStr, ConfigDict
 
-from app.schemas.user import UserResponse
+from app.schemas.user import UserShortResponse
 from app.models.user import Role
 
 class SpecialistResponse(BaseModel):
     model_config=ConfigDict(from_attributes=True)
     id : uuid.UUID
-    user : UserResponse
+    user : UserShortResponse
     bio: str | None
     is_active: bool
     created_at: datetime
