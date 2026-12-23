@@ -20,6 +20,14 @@ class ServiceResponse(BaseModel):
     creator : UserShortResponse
     business : BusinessResponse | None
 
+class ServiceShortResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    name : str
+    description : str | None 
+    price : Decimal
+    duration_minutes : int
+
+    
 class ServiceCreate(BaseModel):
     name : str
     description : str | None = None

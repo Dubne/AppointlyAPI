@@ -23,7 +23,7 @@ class UserCreate(BaseModel):
     first_name: str
     last_name: str
     email : EmailStr
-    phone: str | None
+    phone: str | None = None
     password : str
 
 class UserUpdate(BaseModel):
@@ -31,9 +31,13 @@ class UserUpdate(BaseModel):
     last_name: str | None = None
     email : EmailStr | None = None
     phone: str | None = None
-    password : str | None = None
+
 
 class UserShortResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
     id: uuid.UUID
     first_name: str
     last_name: str
+
+class UserPsswordUpdate(BaseModel):
+    password : str

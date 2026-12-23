@@ -36,7 +36,7 @@ class Booking(Base):
 
     specialist_id : Mapped[uuid.UUID] = mapped_column(
         ForeignKey("specialists.id"), nullable=False
-    )
+    ) 
     specialist : Mapped[Specialist] = relationship(
         back_populates="booking"
     )

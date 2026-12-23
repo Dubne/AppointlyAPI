@@ -15,6 +15,11 @@ class SpecialistResponse(BaseModel):
     created_at: datetime
     updated_at: datetime
 
+class SpecialistShortResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    user : UserShortResponse
+    bio: str | None 
+
 class SpecialistCreate(BaseModel):
     bio: str | None = None
 
