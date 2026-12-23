@@ -5,7 +5,7 @@ from pydantic import BaseModel, EmailStr, ConfigDict
 
 from app.models.user import Role
 
-
+ 
 class UserResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
