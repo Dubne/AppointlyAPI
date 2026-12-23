@@ -1,7 +1,7 @@
 import uuid
 from datetime import datetime
 
-from pydantic import BaseModel, EmailStr, ConfigDict
+from pydantic import BaseModel, EmailStr, ConfigDict, Field
 
 from app.models.user import Role
 
@@ -20,17 +20,17 @@ class UserResponse(BaseModel):
     updated_at: datetime
 
 class UserCreate(BaseModel):
-    first_name: str
-    last_name: str
-    email : EmailStr
-    phone: str | None = None
-    password : str
+    first_name: str = Field(min_length=2, max_length=100)
+    last_name: str = Field(min_length=2, max_length=100)
+    email: EmailStr
+    phone: str | None = Field(default=None, max_length=30)
+    password: str = Field(min_length=8, max_length=128)
 
 class UserUpdate(BaseModel):
-    first_name: str | None = None
-    last_name: str | None = None
-    email : EmailStr | None = None
-    phone: str | None = None
+    first_name: str | None = Field(default=None, min_length=2, max_length=100)
+    last_name: str | None = Field(default=None, min_length=2, max_length=100)
+    email: EmailStr | None = None
+    phone: str | None = Field(default=None, max_length=30)
 
 
 class UserShortResponse(BaseModel):
@@ -40,4 +40,4 @@ class UserShortResponse(BaseModel):
     last_name: str
 
 class UserPsswordUpdate(BaseModel):
-    password : str
+    password : str = Field(min_length=8, max_length=128)

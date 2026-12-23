@@ -1,6 +1,6 @@
 import uuid
 from datetime import datetime
-from pydantic import BaseModel,  ConfigDict
+from pydantic import BaseModel,  ConfigDict, Field
 
 from app.schemas.specialist import SpecialistShortResponse
 from app.schemas.service import ServiceShortResponse
@@ -24,10 +24,10 @@ class BookingResponse(BaseModel):
 class BookingCreate(BaseModel):
     specialist_id: uuid.UUID
     service_id: uuid.UUID
-    comment : str | None = None
+    comment : str | None = Field(default=None, max_length=1000)
     start_at : datetime
 
 
 class BookingUpdate(BaseModel):
-    comment : str | None = None
+    comment : str | None = Field(default=None, max_length=1000)
     start_at : datetime | None = None

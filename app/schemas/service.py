@@ -1,7 +1,7 @@
 import uuid
 from datetime import datetime
 from decimal import Decimal
-from pydantic import BaseModel, EmailStr, ConfigDict
+from pydantic import BaseModel,  ConfigDict, Field
 
 from app.schemas.business import BusinessResponse
 from app.schemas.user import UserShortResponse
@@ -29,14 +29,14 @@ class ServiceShortResponse(BaseModel):
 
     
 class ServiceCreate(BaseModel):
-    name : str
-    description : str | None = None
-    duration_minutes : int
-    price : Decimal
+    name: str = Field(min_length=2, max_length=100)
+    description: str | None = Field(default=None, max_length=2000)
+    duration_minutes: int = Field(gt=0, le=1440)
+    price: Decimal = Field(ge=0, max_digits=10, decimal_places=2)
     business_id: uuid.UUID | None = None
 
 class ServiceUpdate(BaseModel):
-    name : str| None = None
-    description : str | None = None
-    duration_minutes : int| None = None
-    price : Decimal| None = None
+    name : str | None = Field(default=None, min_length=2, max_length=100)
+    description : str | None = Field(default=None, max_length=2000)
+    duration_minutes : int| None = Field(default=None, gt=0, le=1440)
+    price : Decimal| None = Field(default=None, ge=0, max_digits=10, decimal_places=2)

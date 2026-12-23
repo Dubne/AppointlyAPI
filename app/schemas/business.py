@@ -1,7 +1,7 @@
 import uuid
 from datetime import datetime
 
-from pydantic import BaseModel, EmailStr, ConfigDict
+from pydantic import BaseModel, EmailStr, ConfigDict, Field
 
 from app.schemas.user import UserShortResponse
 
@@ -19,15 +19,14 @@ class BusinessResponse(BaseModel):
     owner : UserShortResponse
 
 class BusinessCreate(BaseModel):
-    name : str
-    description : str | None = None
-    phone : str | None = None
-    address : str | None = None
-    email : EmailStr
-
+    name: str = Field(min_length=2, max_length=100)
+    description: str | None = Field(default=None, max_length=2000)
+    phone: str | None = Field(default=None, max_length=30)
+    address: str | None = Field(default=None, max_length=255)
+    email: EmailStr
 class BusinessUpdate(BaseModel):
-    name : str | None = None 
-    description : str | None = None
-    phone : str | None = None
-    address : str | None = None
-    email : EmailStr | None = None
+    name: str | None = Field(default=None, min_length=2, max_length=100)
+    description: str | None = Field(default=None, max_length=2000)
+    phone: str | None = Field(default=None, max_length=30)
+    address: str | None = Field(default=None, max_length=255)
+    email: EmailStr | None = None

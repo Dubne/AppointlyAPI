@@ -1,10 +1,10 @@
 import uuid
 from datetime import datetime
 
-from pydantic import BaseModel, EmailStr, ConfigDict
+from pydantic import BaseModel,  ConfigDict, Field
 
 from app.schemas.user import UserShortResponse
-from app.models.user import Role
+
 
 class SpecialistResponse(BaseModel):
     model_config=ConfigDict(from_attributes=True)
@@ -21,7 +21,7 @@ class SpecialistShortResponse(BaseModel):
     bio: str | None 
 
 class SpecialistCreate(BaseModel):
-    bio: str | None = None
+    bio: str | None = Field(default=None, max_length=2000)
 
 class SpecialistUpdate(BaseModel):
-    bio: str | None = None
+    bio: str | None = Field(default=None, max_length=2000)
