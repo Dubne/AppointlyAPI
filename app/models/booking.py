@@ -3,9 +3,6 @@ from sqlalchemy.orm import mapped_column, Mapped, relationship
 from sqlalchemy import Uuid, DateTime, func, String, Boolean, Enum, Text, ForeignKey
 import uuid, enum
 from datetime import datetime
-from app.models.specialist import Specialist
-from app.models.service import Service
-from app.models.user import User
 
 class Status(str, enum.Enum):
     PENDING = "PENDING"
@@ -37,19 +34,19 @@ class Booking(Base):
     specialist_id : Mapped[uuid.UUID] = mapped_column(
         ForeignKey("specialists.id"), nullable=False
     ) 
-    specialist : Mapped[Specialist] = relationship(
-        back_populates="booking"
+    specialist : Mapped["Specialist"] = relationship(
+        "Specialist", back_populates="bookings"
     )
     service_id : Mapped[uuid.UUID] = mapped_column(
         ForeignKey("services.id"), nullable=False
     )
-    service : Mapped[Service] = relationship(
-        back_populates="booking"
+    service : Mapped["Service"] = relationship(
+        "Service", back_populates="bookings"
     )
     customer_id : Mapped[uuid.UUID] = mapped_column(
         ForeignKey("users.id"), nullable=False
     )
-    customer : Mapped[User] = relationship(
-        back_populates="booking"
+    customer : Mapped["User"] = relationship(
+        "User", back_populates="bookings"
     )
 
