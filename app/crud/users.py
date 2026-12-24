@@ -35,7 +35,7 @@ async def create_user(
 
 async def update_user(
     session: AsyncSession,
-    update_data : UserUpdate,
+    update_data : dict,
     user: User
 ) -> User:
     for field, value in update_data.items():
@@ -43,12 +43,6 @@ async def update_user(
     await session.flush()
     return user
 
-async def delete_user(
-    session: AsyncSession,
-    user: User
-) -> None:
-    await session.delete(user)
-    await session.flush()
 
 async def get_users(
     session: AsyncSession,
