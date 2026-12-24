@@ -4,11 +4,8 @@ from sqlalchemy import Uuid, DateTime, func, String, Boolean, ForeignKey, Text, 
 import uuid
 from decimal import Decimal
 from datetime import datetime
-from app.models.user import User
-from app.models.specialist import Specialist
-from app.models.business import Business
 from app.models.specialist_services import specialist_services
-from app.models.booking import Booking
+
 class Service(Base):
     __tablename__="services"
     id : Mapped[uuid.UUID] = mapped_column(Uuid, default=uuid.uuid4, primary_key=True)
@@ -26,10 +23,12 @@ class Service(Base):
         onupdate=func.now()
     )
     business_id : Mapped[uuid.UUID | None] = mapped_column(ForeignKey("businesses.id"), nullable=True)
-    business: Mapped[Business | None] = relationship(
+    business: Mapped["Business | None"] = relationship(
+        "Business",
         back_populates="services"
     )
-    specialists : Mapped[list[Specialist]] = relationship(
+    specialists : Mapped[list["Specialist"]] = relationship(
+        "Specialist",
         back_populates="services",
         secondary=specialist_services
     )
@@ -37,9 +36,11 @@ class Service(Base):
         ForeignKey("users.id"),
         nullable=False 
     )
-    creator: Mapped[User] = relationship(
+    creator: Mapped["User"] = relationship(
+        "User",
         back_populates="created_services"
     )
-    bookings: Mapped[list[Booking]] = relationship(
+    bookings: Mapped[list["Booking"]] = relationship(
+        "Booking",
         back_populates="service"
     )

@@ -9,5 +9,6 @@ dependencies = [
     "sqlalchemy[asyncio]",
     "asyncpg",
     "pwdlib[argon2]",
-    "pydantic"
+    "pydantic",
+    "email_validator"
 ]

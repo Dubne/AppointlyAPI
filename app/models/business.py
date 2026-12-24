@@ -3,9 +3,6 @@ from sqlalchemy.orm import mapped_column, Mapped, relationship
 from sqlalchemy import Uuid, DateTime, func, String, Boolean, ForeignKey, Text
 import uuid
 from datetime import datetime
-from app.models.user import User
-from app.models.specialist import Specialist
-from app.models.service import Service 
 from app.models.business_specialists import business_specialists
 
 class Business(Base):
@@ -20,13 +17,16 @@ class Business(Base):
     address : Mapped[str | None] = mapped_column(String(255), nullable=True)
     created_at : Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
-    owner : Mapped[User] = relationship(
+    owner : Mapped["User"] = relationship(
+        "User",
         back_populates="businesses" 
     )
-    specialists : Mapped[list[Specialist]] =  relationship(
+    specialists : Mapped[list["Specialist"]] =  relationship(
+        "Specialist",
         back_populates="businesses",
         secondary=business_specialists
     )
-    services: Mapped[list[Service]] = relationship(
+    services: Mapped[list["Service"]] = relationship(
+        "Service",
         back_populates="business"
     )

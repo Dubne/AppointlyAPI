@@ -3,10 +3,6 @@ from sqlalchemy.orm import mapped_column, Mapped, relationship
 from sqlalchemy import Uuid, DateTime, func, String, Boolean, Enum
 import uuid, enum
 from datetime import datetime
-from app.models.specialist import Specialist
-from app.models.business import Business
-from app.models.service import Service
-from app.models.booking import Booking
 
 class Role(str, enum.Enum):
     CUSTOMER = "CUSTOMER"
@@ -38,15 +34,19 @@ class User(Base):
         server_default=func.now(), 
         onupdate=func.now()
     )
-    specialist_profile : Mapped[Specialist | None] = relationship(
+    specialist_profile : Mapped["Specialist | None"] = relationship(
+        "Specialist",
         back_populates="user"
     )
-    bookings : Mapped[list[Booking]] = relationship(
+    bookings : Mapped[list["Booking"]] = relationship(
+        "Booking",
         back_populates="customer"
     )
-    businesses: Mapped[list[Business]] = relationship(
+    businesses: Mapped[list["Business"]] = relationship(
+        "Business",
         back_populates="owner"
     )   
-    created_services: Mapped[list[Service]] = relationship(
+    created_services: Mapped[list["Service"]] = relationship(
+        "Service",
         back_populates="creator"
     )

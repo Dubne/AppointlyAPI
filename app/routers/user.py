@@ -35,21 +35,21 @@ async def get_users(
 
 @router.patch("/me", response_model=UserResponse)
 async def patch_user(
-    update_data: UserUpdate,
+    update_data,
     session: AsyncSession = Depends(get_db)
 ):
     pass
 
 @router.get("/me", response_model=UserResponse)
 async def get_me(
-    user: User,
+    user,
     session: AsyncSession = Depends(get_db)
 ):
     pass
 
 @router.delete("/me")
 async def delete_me(
-    user: User,
+    user,
     session: AsyncSession = Depends(get_db)
 ):
     pass
