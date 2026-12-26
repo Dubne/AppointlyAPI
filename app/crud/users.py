@@ -15,7 +15,7 @@ async def get_user_by_id(
 
 async def get_user_by_email(
     session: AsyncSession,
-    email : str
+    email : str 
 ) -> User | None:
     result = await session.execute(
         select(User).where(User.email == email)
@@ -26,7 +26,7 @@ async def create_user(
     session: AsyncSession,
     user_data: UserCreate
 ) -> User:
-    user = User(**user_data)
+    user = User(**user_data.model_dump())
 
     session.add(user)
     await session.flush()

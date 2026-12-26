@@ -15,7 +15,7 @@ class Specialist(Base):
     user_id : Mapped[uuid.UUID] = mapped_column(
         ForeignKey("users.id"),
         unique=True,
-        nullable=False
+        nullable=False 
     )
     bio : Mapped[str | None] = mapped_column(
         Text, nullable=True
